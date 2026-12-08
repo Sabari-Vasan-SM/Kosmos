@@ -1,0 +1,9 @@
+{
+  "pairing_code": "K7M9-P2XQ",
+  "joiner_device_id": "0193a8b0-2222-7000-8000-000000000020",
+  "device_name": "linux-workstation",
+  "os_type": "linux",
+  "ed25519_pubkey": "MCowBQYDK2VwAyEAuV5Z3J9Y2w8W1yX7s9Q5r3p1n7m5k3j1h9g7f5d3b1a",
+  "x25519_pubkey": "MCowBQYDK2E0AyEA9k7j5h3g1f9d7s5a3q1w9e7r5t3y1u9i7o5p3l1k9j7",
+  "key_fingerprint": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+}

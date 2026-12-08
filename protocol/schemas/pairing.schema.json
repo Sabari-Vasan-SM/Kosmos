@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.devmesh.dev/protocol/v1/pairing.schema.json",
+  "title": "DevMeshPairingPayloads",
+  "description": "Device pairing handshake payloads with 180-second short-lived codes and Ed25519/X25519 verification.",
+  "$defs": {
+    "PairingInit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pairing_id", "initiator_device_id", "ed25519_pubkey", "x25519_pubkey", "key_fingerprint", "ttl_seconds"],
+      "properties": {
+        "pairing_id": { "type": "string", "format": "uuid" },
+        "initiator_device_id": { "type": "string", "format": "uuid" },
+        "device_name": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "os_type": { "type": "string", "enum": ["macos", "windows", "linux"] },
+        "ed25519_pubkey": { "type": "string" },
+        "x25519_pubkey": { "type": "string" },
+        "key_fingerprint": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "ttl_seconds": { "type": "integer", "const": 180 }
+      }
+    },
+    "PairingClaim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pairing_code", "joiner_device_id", "device_name", "os_type", "ed25519_pubkey", "x25519_pubkey", "key_fingerprint"],
+      "properties": {
+        "pairing_code": { "type": "string", "pattern": "^[A-Z0-9-]{6,12}$" },
+        "joiner_device_id": { "type": "string", "format": "uuid" },
+        "device_name": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "os_type": { "type": "string", "enum": ["macos", "windows", "linux"] },
+        "ed25519_pubkey": { "type": "string" },
+        "x25519_pubkey": { "type": "string" },
+        "key_fingerprint": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "PairingComplete": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pairing_id", "peer_device_id", "sas_code", "trust_signature"],
+      "properties": {
+        "pairing_id": { "type": "string", "format": "uuid" },
+        "peer_device_id": { "type": "string", "format": "uuid" },
+        "sas_code": { "type": "string", "pattern": "^[A-Z0-9]{6}$" },
+        "trust_signature": { "type": "string" }
+      }
+    }
+  }
+}

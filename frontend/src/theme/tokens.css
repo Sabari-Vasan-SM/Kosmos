@@ -1,0 +1,73 @@
+/* Material Design 3 Neutral Surface & Restrained Accent Tokens */
+:root,
+[data-theme='dark'] {
+  --md-sys-color-background: #111316;
+  --md-sys-color-surface: #111316;
+  --md-sys-color-surface-container-lowest: #0c0e10;
+  --md-sys-color-surface-container-low: #171a1e;
+  --md-sys-color-surface-container: #1d2126;
+  --md-sys-color-surface-container-high: #252a31;
+  --md-sys-color-on-surface: #e3e6ea;
+  --md-sys-color-on-surface-variant: #9ba3ae;
+  --md-sys-color-outline: #69727d;
+  --md-sys-color-outline-variant: #2d333b;
+
+  --md-sys-color-primary: #7fb5d9;
+  --md-sys-color-on-primary: #0b2536;
+  --md-sys-color-primary-container: #1c3d52;
+  --md-sys-color-on-primary-container: #d6e9f5;
+
+  --md-sys-color-success: #5dc288;
+  --md-sys-color-success-container: #173324;
+  --md-sys-color-warning: #e5a84b;
+  --md-sys-color-warning-container: #3a2b12;
+  --md-sys-color-error: #f28b82;
+  --md-sys-color-error-container: #3d1b1a;
+
+  --md-sys-scrim: rgba(0, 0, 0, 0.62);
+}
+
+[data-theme='light'] {
+  --md-sys-color-background: #f8f9fa;
+  --md-sys-color-surface: #f8f9fa;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f1f3f5;
+  --md-sys-color-surface-container: #eaecef;
+  --md-sys-color-surface-container-high: #e2e5e9;
+  --md-sys-color-on-surface: #191c1e;
+  --md-sys-color-on-surface-variant: #525860;
+  --md-sys-color-outline: #747c86;
+  --md-sys-color-outline-variant: #d5d9df;
+
+  --md-sys-color-primary: #2f6b8e;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #d6e9f5;
+  --md-sys-color-on-primary-container: #0b2536;
+
+  --md-sys-color-success: #2a7b4c;
+  --md-sys-color-success-container: #d7efe1;
+  --md-sys-color-warning: #a66a15;
+  --md-sys-color-warning-container: #fbeacc;
+  --md-sys-color-error: #ba1a1a;
+  --md-sys-color-error-container: #fde2e1;
+
+  --md-sys-scrim: rgba(17, 19, 22, 0.42);
+}
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+}

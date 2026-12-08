@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: devmesh-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-devmesh}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-devmesh_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-devmesh}
+    ports:
+      - "5432:5432"
+    volumes:
+      - devmesh_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-devmesh} -d ${POSTGRES_DB:-devmesh}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  control-plane:
+    build:
+      context: ../control-plane
+      dockerfile: Dockerfile
+    container_name: devmesh-control-plane
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DEVMESH_DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-devmesh}:${POSTGRES_PASSWORD:-devmesh_dev_password}@postgres:5432/${POSTGRES_DB:-devmesh}
+      DEVMESH_JWT_SECRET: ${DEVMESH_JWT_SECRET:-devmesh-local-dev-secret-change-in-production}
+      DEVMESH_PAIRING_TTL_SECONDS: "180"
+      DEVMESH_CORS_ORIGINS: '["http://localhost:5173","http://127.0.0.1:5173","tauri://localhost"]'
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  devmesh_pgdata:

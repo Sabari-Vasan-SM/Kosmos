@@ -1,0 +1,44 @@
+name: CI - Control Plane
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "control-plane/**"
+      - "protocol/**"
+      - ".github/workflows/ci-control-plane.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "control-plane/**"
+      - "protocol/**"
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: control-plane
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: control-plane/pyproject.toml
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Lint with ruff
+        run: ruff check src tests
+
+      - name: Typecheck with mypy
+        run: mypy src
+
+      - name: Run pytest
+        run: pytest -v

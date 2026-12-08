@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "msg_id": "0193a8b2-0001-7000-8000-000000000001",
+  "type": "device.heartbeat",
+  "timestamp": "2026-12-08T15:00:00.000Z",
+  "sender_device_id": "0193a8b0-1111-7000-8000-000000000010",
+  "target_device_id": "control-plane",
+  "seq": 42,
+  "auth": {
+    "alg": "Ed25519",
+    "key_id": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "sig": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  },
+  "payload": {
+    "status": "online",
+    "uptime_sec": 84210,
+    "system": {
+      "cpu_percent": 18.4,
+      "memory_used_mb": 14320,
+      "memory_total_mb": 32768,
+      "disk_free_gb": 142.6,
+      "load_avg_1m": 1.85,
+      "battery_percent": 82,
+      "on_ac_power": true
+    },
+    "agents": {
+      "active_sessions": 2,
+      "detected_adapters": ["claude-code", "codex", "cursor", "gemini-cli"]
+    },
+    "network": {
+      "lan_ip": "192.168.1.42",
+      "quic_port": 47820,
+      "nat_type": "port_restricted_cone",
+      "active_p2p_peers": 1,
+      "control_plane_rtt_ms": 28
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.devmesh.dev/protocol/v1/envelope.schema.json",
+  "title": "DevMeshEnvelope",
+  "description": "Versioned wire envelope for all DevMesh Control Plane WSS and P2P messages.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "msg_id",
+    "type",
+    "timestamp",
+    "sender_device_id",
+    "target_device_id",
+    "seq",
+    "auth"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$",
+      "examples": ["1.0"]
+    },
+    "msg_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "UUIDv7 time-ordered unique message identifier for idempotency."
+    },
+    "correlation_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Optional UUIDv7 linking responses, acks, or stream frames to a request."
+    },
+    "type": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(\\.[a-z0-9_]+)+$",
+      "examples": ["device.heartbeat", "device.pair.init", "cmd.request"]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sender_device_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "target_device_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "auth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alg", "key_id", "sig"],
+      "properties": {
+        "alg": {
+          "type": "string",
+          "enum": ["Ed25519"]
+        },
+        "key_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "64-char hex SHA-256 fingerprint of sender Ed25519 public key."
+        },
+        "sig": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Base64url (no padding) Ed25519 signature."
+        }
+      }
+    },
+    "e2ee": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cipher", "nonce", "ciphertext"],
+      "properties": {
+        "cipher": {
+          "type": "string",
+          "enum": ["X25519-ChaCha20-Poly1305", "Noise_XX_25519_ChaChaPoly_BLAKE2s"]
+        },
+        "nonce": {
+          "type": "string"
+        },
+        "ephemeral_pubkey": {
+          "type": "string"
+        },
+        "ciphertext": {
+          "type": "string"
+        }
+      }
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "oneOf": [
+    { "required": ["payload"], "not": { "required": ["e2ee"] } },
+    { "required": ["e2ee"], "not": { "required": ["payload"] } }
+  ]
+}

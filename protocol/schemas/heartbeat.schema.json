@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.devmesh.dev/protocol/v1/heartbeat.schema.json",
+  "title": "DevMeshHeartbeatPayload",
+  "description": "Device health, resource telemetry, and network presence payload.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "uptime_sec", "system", "agents", "network"],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["online", "degraded", "offline"]
+    },
+    "uptime_sec": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cpu_percent", "memory_used_mb", "memory_total_mb", "disk_free_gb"],
+      "properties": {
+        "cpu_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "memory_used_mb": { "type": "integer", "minimum": 0 },
+        "memory_total_mb": { "type": "integer", "minimum": 1 },
+        "disk_free_gb": { "type": "number", "minimum": 0 },
+        "load_avg_1m": { "type": "number", "minimum": 0 },
+        "battery_percent": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "on_ac_power": { "type": "boolean" }
+      }
+    },
+    "agents": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["active_sessions", "detected_adapters"],
+      "properties": {
+        "active_sessions": { "type": "integer", "minimum": 0 },
+        "detected_adapters": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["active_p2p_peers"],
+      "properties": {
+        "lan_ip": { "type": "string" },
+        "quic_port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "nat_type": { "type": "string" },
+        "active_p2p_peers": { "type": "integer", "minimum": 0 },
+        "control_plane_rtt_ms": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

@@ -116,7 +116,7 @@ The Control Plane is a stateless-compute, PostgreSQL-backed coordination service
 1. **Auth & Account Service**
    - Handles user authentication (OAuth2/OIDC or email+password/passkey for self-hosted), JWT issuance for Dashboard web sessions, and session revocation.
 2. **Device Registry & Pairing Service**
-   - Issues short-lived pairing codes (PAKE/OTP tokens with 5-minute TTL) for onboarding new devices.
+   - Issues short-lived pairing codes (PAKE/OTP tokens with 180-second TTL) for onboarding new devices.
    - Stores device public keys (`ed25519_pub`, `x25519_pub`), OS/architecture metadata, capabilities, online status, and revocation state.
    - **Boundary:** Never stores device private keys and never acts as a CA that can forge device signatures.
 3. **Signaling & Connection Broker**

@@ -30,14 +30,14 @@ Phase 1: Device Connectivity (Foundation)
 
 ### Deliverables
 1. **Control Plane Core (`control-plane/`):**
-   - FastAPI service with PostgreSQL schema for `users`, `devices`, `pairing_tokens`, and `device_sessions`.
+   - FastAPI service with PostgreSQL schema for `users`, `devices`, `pairing_codes`, and `device_sessions`.
    - WebSocket (`/ws`) gateway with TLS 1.3 support, Ed25519 signature verification, and connection registry.
 2. **Client Agent Core (`desktop/`):**
    - Tauri + Rust daemon running on macOS, Windows, and Linux with local SQLite (`rusqlite`/`sqlx`).
    - Ed25519 keypair generation & OS keychain integration (Keychain, Windows Credential Manager, Linux Secret Service).
    - PAKE/OTP pairing flow (generate/claim 6-digit code + fingerprint verification) and explicit device revocation.
    - Heartbeat loop (CPU, RAM, disk, OS/arch, agent version) and exponential backoff auto-reconnect.
-   - LAN mDNS (`_devmesh._tcp.local`) peer advertisement and discovery.
+   - LAN mDNS (`_devmesh._udp.local`) peer advertisement and discovery.
 3. **Dashboard Shell (`frontend/`):**
    - React + TypeScript app with Material Design 3 neutral tokens, navigation rail (`Overview`, `Devices`, `Settings`), device list, Device Detail view, and pairing modal.
 4. **Infra Baseline (`infra/`):**
@@ -66,7 +66,7 @@ Phase 1: Device Connectivity (Foundation)
 **Goal:** Automatically discover local AI coding agents and surface their capabilities, active sessions, normalized events, and logs in the Agent Hub.
 
 ### Deliverables
-1. **Capability-Based Adapter Trait (`crates/agent-adapters`):**
+1. **Capability-Based Adapter Trait (`crates/devmesh-adapters`):**
    - Rust trait + JSON-RPC schema defining capability flags: `detect`, `list_sessions`, `start_session`, `stop_session`, `stream_events`, `read_logs`, `token_usage`, `cost_tracking`, `send_prompt`.
    - Normalized event schema (`session_started`, `prompt_sent`, `tool_call`, `file_modified`, `output_chunk`, `session_ended`, `error`) persisted in local SQLite and streamed to Control Plane.
 2. **First-Party Adapters:**
@@ -133,7 +133,7 @@ Phase 1: Device Connectivity (Foundation)
 **Goal:** Enable fast, resumable, end-to-end encrypted file and directory transfers using LAN/P2P-first transport with relay fallback.
 
 ### Deliverables
-1. **P2P Data Plane (`crates/p2p-transport`):**
+1. **P2P Data Plane (`crates/devmesh-p2p`):**
    - WebRTC DataChannel / QUIC transport negotiation via Control Plane ICE/STUN/TURN signaling.
    - E2EE session establishment (Noise / DTLS + X25519 + ChaCha20-Poly1305) verifying Ed25519 peer identity.
    - Automatic transport selection: LAN direct -> P2P -> encrypted relay fallback.

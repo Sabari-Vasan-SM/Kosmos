@@ -1,0 +1,10 @@
+{
+  "pairing_id": "0193a8b2-0002-7000-8000-000000000002",
+  "initiator_device_id": "0193a8b0-1111-7000-8000-000000000010",
+  "device_name": "macbook-pro-m3",
+  "os_type": "macos",
+  "ed25519_pubkey": "MCowBQYDK2VwAyEAGb9ECWmEzf6FQbrBZ9w7lshQhqowtrbLDFw4rXAxZuE",
+  "x25519_pubkey": "MCowBQYDK2E0AyEA3p7bfXt9wbTTW2HC7OQ1Nz-DQ8hbeGdN3X-0k2N1Z1g",
+  "key_fingerprint": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+  "ttl_seconds": 180
+}

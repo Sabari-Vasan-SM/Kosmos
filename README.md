@@ -35,3 +35,7 @@ make cp-test
 # Or with Docker Compose (Control Plane + PostgreSQL 16)
 make docker-up
 ```
+
+## License
+
+This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
